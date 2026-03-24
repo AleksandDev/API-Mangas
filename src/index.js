@@ -1,26 +1,24 @@
 import express from 'express'
+import connectDB from './config/dbConnect.js'
+import mangas from './models/Manga.js'
+
+const conexao = await connectDB()
+
+conexao.on('error', (erro) => {
+    console.error('Erro na conexão com o banco de dados: ' + erro)
+})
+conexao.once('open', () => {
+    console.log('Conexão com o banco feita com sucesso')
+})
 
 const app = express()
 
 // O middleware express.json() é usado para analisar o corpo das requisições HTTP que têm um payload JSON. Ele converte o JSON recebido em um objeto JavaScript acessível através de req.body. Isso é útil para lidar com dados enviados em requisições POST, PUT ou PATCH, onde o cliente envia informações no formato JSON.
 app.use(express.json())
 
-const mangas = ['One Piece', 'Naruto', 'Dragon Ball']
-const lista = ['Luffy', 'Naruto', 'Goku']
-
-function buscaManga(id) {
-    return mangas.findIndex(manga => {
-        return manga.id === Number(id)
-    })
-}
-
 app.get('/', (req, res) => {
     res.send('API de Mangás')
 })
-
-app.get('/mangas', (req, res) => {
-    res.status(200).json(mangas)
-}) 
 
 app.get('/personagens', (req, res) => {
     res.json(lista)
@@ -60,10 +58,10 @@ app.get('/mangas/:id', (req, res) => {
 
 app.put('/mangas/:id', (req, res) => {
     const index = buscaManga(req.params.id)
-    mangas[index].titulo = req.body.nome
-    mangas[index].autor = req.body.autor
-    mangas[index].ano = req.body.ano
-    mangas[index].genero = req.body.genero
+    mangas[index].titulo = req.body.title
+    mangas[index].autor = req.body.author
+    mangas[index].ano = req.body.year
+    mangas[index].genero = req.body.genres
     res.status(200).json(mangas)
 })
 
@@ -73,6 +71,4 @@ app.delete('/mangas/:id', (req, res) => {
     res.status(200).send({ message: 'Mangá deletado com sucesso' })
 })
 
-app.listen(3000, () => {
-    console.log('Server is running on http://localhost:3000')
-})
+export default app
