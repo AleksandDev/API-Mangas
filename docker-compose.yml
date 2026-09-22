@@ -5,7 +5,7 @@ services:
     build: 
       context: .
       dockerfile: Dockerfile
-    container_name: nodejs-express-app-mangas
+    container_name: api-mangas
     ports:
       - "3000:3000"
     env_file:
