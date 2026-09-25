@@ -1,5 +1,5 @@
 import express from 'express';
-import autor from "../models/Autor.js";
+import AutorController from '../controllers/autorController.js';
 
 const router = express.Router();
 
